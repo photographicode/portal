@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Portal</title>
+<style>
+:root { color-scheme: light dark; --bg: #faf9f5; --fg: #141413; --soft: #5e5d59; --line: #1f1e1d26; --act: #b3532f; --on-act: #fff; --off: #8a8880; }
+@media (prefers-color-scheme: dark) { :root { --bg: #262624; --fg: #faf9f5; --soft: #b7b5a9; --line: #dedcd126; --act: #d97757; --on-act: #1f1e1d; } }
+body { margin: 0; min-height: 100dvh; display: grid; place-content: center; gap: 1.25rem; padding: 1.5rem; box-sizing: border-box; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 26rem; }
+h1 { font: 500 2rem/1.2 Georgia, serif; margin: 0 0 1rem; }
+p { margin: 0 0 1rem; color: var(--soft); }
+#state { display: flex; align-items: center; gap: .6rem; color: var(--fg); min-height: 1.5rem; }
+#state::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--off); }
+#state.on::before { background: #5a9e6f; }
+nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+a { color: inherit; }
+nav a { padding: .7rem 1.1rem; border-radius: .7rem; border: 1px solid var(--line); text-decoration: none; font-weight: 500; }
+nav a:first-child { background: var(--act); color: var(--on-act); border-color: transparent; }
+a:focus-visible { outline: 2px solid var(--act); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Portal</h1>
+  <p id="state" role="status">Checking the PC…</p>
+  <nav>
+    <a href="https://photographicode-org.tail0922e1.ts.net/PHO/assistant">Open chat</a>
+    <a href="https://photographicode-org.tail0922e1.ts.net/PHO/dashboard">Dashboard</a>
+  </nav>
+  <p>Private. It opens only on a device signed in to the owner's Tailscale network with an approved account. <a href="https://tailscale.com/download">Get Tailscale</a></p>
+</main>
+<script>
+const state = document.getElementById("state");
+async function check() {
+  try {
+    const r = await fetch("https://photographicode-org.tail0922e1.ts.net/portal-ping", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw 0;
+    state.textContent = "The PC is on."; state.className = "on";
+  } catch { state.textContent = "Not reachable: the PC is off, or Tailscale is not connected here."; state.className = ""; }
+}
+check(); setInterval(check, 30000);
+</script>
+</body>
+</html>
