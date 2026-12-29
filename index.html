@@ -11,6 +11,7 @@
 @media (prefers-color-scheme: dark) { :root { --bg: #262624; --fg: #faf9f5; --soft: #b7b5a9; --line: #dedcd126; --act: #d97757; --on-act: #1f1e1d; } }
 body { margin: 0; min-height: 100dvh; display: grid; place-content: center; gap: 1.25rem; padding: 1.5rem; box-sizing: border-box; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
 main { max-width: 26rem; }
+#state::before { flex: none; }
 h1 { font: 500 2rem/1.2 Georgia, serif; margin: 0 0 1rem; }
 p { margin: 0 0 1rem; color: var(--soft); }
 #state { display: flex; align-items: center; gap: .6rem; color: var(--fg); min-height: 1.5rem; }
@@ -40,7 +41,7 @@ async function check() {
     const r = await fetch("https://photographicode-org.tail0922e1.ts.net/portal-ping", { cache: "no-store", signal: AbortSignal.timeout(8000) });
     if (!r.ok) throw 0;
     state.textContent = "The PC is on."; state.className = "on";
-  } catch { state.textContent = "Not reachable: the PC is off, or Tailscale is not connected here."; state.className = ""; }
+  } catch { state.textContent = "Could not check from here. Open chat anyway: if it does not load, the PC is off or Tailscale is not connected."; state.className = ""; }
 }
 check(); setInterval(check, 30000);
 </script>
